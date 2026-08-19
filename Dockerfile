@@ -16,6 +16,4 @@ WORKDIR /app
 
 COPY --from=builder /app/final-main .
 
-COPY --from=builder /app/tracker.db .
-
 CMD ["./final-main"]
