@@ -1,0 +1,4 @@
+final-main
+*.exe
+go.sum.backup
+.idea/
