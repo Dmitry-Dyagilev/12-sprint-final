@@ -1,15 +1,26 @@
 name: final-main-pipeline
-on: push
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main    
 jobs:
   test:
     runs-on: ubuntu-latest
-    container: golang:1.26
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout
+        uses: actions/checkout@v7
 
+      - name: Setup GO
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.26'
+      
       - name: Run Unit Tests
-        run: GOOS=linux GOARCH=amd64 go test
+        run: go test ./...
 
       - name: Vet
-        run: |
+        run: 
           go vet ./...
